@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>Ehaldart Global — Apexflow A+ Multi-Market Scanner</title>
+    <style>
+        :root {
+            --bg: #030914;
+            --panel: #081426;
+            --panel-2: #0d1f38;
+            --border: rgba(0, 229, 255, 0.24);
+            --neon: #00ff88;
+            --aqua: #00e5ff;
+            --gold: #fbbf24;
+            --rose: #f43f5e;
+            --text: #e6f1ff;
+            --muted: #8aa4c4;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(0, 255, 136, 0.12), transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(0, 229, 255, 0.14), transparent 42%),
+                var(--bg);
+            color: var(--text);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 rgba(0, 255, 136, 0); }
+            50% { box-shadow: 0 0 24px rgba(0, 255, 136, 0.35); }
+        }
+        .aplus-glow { animation: pulseGlow 1.6s infinite; }
+
+        /* 35s Bloodline Login Gate with Poster Wallpaper */
+        #splash-gate {
+            position: fixed; inset: 0; z-index: 60;
+            background:
+                linear-gradient(180deg, rgba(3, 9, 20, 0.72) 0%, rgba(3, 9, 20, 0.50) 50%, rgba(3, 9, 20, 0.88) 100%),
+                url('./5157_2.jpg') center center / cover no-repeat,
+                #030914;
+            display: flex; align-items: flex-end; justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .splash-card {
+            width: 100%; max-width: 540px;
+            background: rgba(6, 17, 34, 0.90);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--aqua);
+            border-radius: 18px;
+            padding: 22px 24px;
+            box-shadow: 0 0 42px rgba(0, 229, 255, 0.25);
+        }
+        .bar-track {
+            height: 10px; background: #040b16; border-radius: 999px;
+            overflow: hidden; border: 1px solid var(--border); margin: 12px 0;
+        }
+        .bar-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--aqua), var(--gold), var(--neon));
+            transition: width 0.35s linear;
+        }
+
+        header {
+            position: sticky; top: 0; z-index: 30;
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+            padding: 14px 20px; background: rgba(4, 12, 24, 0.92);
+            border-bottom: 1px solid var(--border); backdrop-filter: blur(10px);
+        }
+        .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.04em; }
+        .brand-title span { color: var(--neon); }
+        .controls-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
+        input, select, button {
+            font-family: inherit; font-size: 12px; border-radius: 8px;
+            border: 1px solid var(--border); background: var(--panel-2); color: var(--text); padding: 7px 10px;
+        }
+        button { cursor: pointer; font-weight: 700; }
+        button.primary { background: var(--neon); color: #02120a; border-color: var(--neon); }
+        button.warn { background: rgba(244, 63, 94, 0.16); color: #fda4af; border-color: var(--rose); }
+
+        #update-alert-banner {
+            display: none; margin: 12px 20px 0; padding: 12px 16px;
+            border-radius: 12px; border: 1px solid var(--gold);
+            background: rgba(251, 191, 36, 0.12); color: #fde68a; font-size: 12px;
+        }
+
+        .layout {
+            display: grid; grid-template-columns: 340px 1fr; gap: 16px;
+            padding: 16px 20px 28px; max-width: 1680px; margin: 0 auto;
+        }
+        @media (max-width: 1024px) { .layout { grid-template-columns: 1fr; } }
+
+        .panel {
+            background: var(--panel); border: 1px solid var(--border);
+            border-radius: 16px; padding: 16px;
+        }
+        .panel-title {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 12px; font-weight: 800; text-transform: uppercase;
+            color: var(--aqua); margin-bottom: 12px; padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+        .asset-list { display: flex; flex-direction: column; gap: 6px; max-height: 540px; overflow-y: auto; }
+        .asset-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 9px 11px; border-radius: 10px; cursor: pointer;
+            background: rgba(2, 9, 20, 0.7); border: 1px solid rgba(255,255,255,0.06);
+        }
+        .asset-row.active { border-color: var(--neon); background: rgba(0, 255, 136, 0.08); }
+        .badge { font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 800; }
+        .badge-aplus { background: var(--neon); color: #02120a; }
+        .badge-drift { background: rgba(251, 191, 36, 0.2); color: var(--gold); border: 1px solid var(--gold); }
+        .badge-stale { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid var(--rose); }
+
+        .exec-box {
+            border: 1px solid var(--neon); border-radius: 14px;
+            padding: 16px; background: rgba(0, 255, 136, 0.05); margin-bottom: 16px;
+        }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
+        .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+        .metric { background: rgba(2, 9, 20, 0.75); border: 1px solid var(--border); border-radius: 12px; padding: 11px; }
+        .metric .k { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+        .metric .v { font-size: 15px; font-weight: 800; margin-top: 4px; color: #fff; }
+
+        .zone-cell {
+            background: rgba(2, 9, 20, 0.85); border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 10px; padding: 8px; text-align: center; font-size: 11px;
+        }
+        .zone-cell.over-hit { border-color: var(--neon); color: var(--neon); background: rgba(0,255,136,0.08); }
+        .zone-cell.under-hit { border-color: var(--aqua); color: var(--aqua); background: rgba(0,229,255,0.08); }
+
+        .digit-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-top: 10px; }
+        .digit-cell {
+            background: rgba(2, 9, 20, 0.85); border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 8px; padding: 8px 4px; text-align: center; font-size: 11px;
+        }
+        .digit-cell.hot { border-color: var(--neon); color: var(--neon); }
+        .digit-cell.cold { border-color: var(--aqua); color: var(--aqua); }
+
+        .log-box { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; font-size: 11px; }
+        .log-item { padding: 7px 10px; border-radius: 8px; background: rgba(2, 9, 20, 0.75); border-left: 3px solid var(--aqua); }
+        .log-item.aplus { border-left-color: var(--neon); }
+        .log-item.watchdog { border-left-color: var(--gold); color: #fde68a; }
+        .pill-ok { color: var(--neon); }
+        .pill-warn { color: var(--gold); }
+        .pill-err { color: var(--rose); }
+    </style>
+</head>
+<body>
+
+<!-- 35-SECOND INITIALIZATION & BLOODLINE WALLPAPER GATE -->
+<div id="splash-gate">
+    <div class="splash-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:var(--aqua);font-size:13px;">EHALDART GLOBAL • APEXFLOW A+</strong>
+            <span id="splash-countdown" style="color:var(--gold);font-weight:800;">00:35 / 35s</span>
+        </div>
+        <h2 style="margin:10px 0 4px;font-size:18px;">Syncing 500-Tick Baseline &amp; M1/M5 Candles</h2>
+        <div id="splash-status" style="font-size:12px;color:var(--muted);">Throttled Deriv WebSocket v3 &amp; Integrity Watchdog...</div>
+        <div class="bar-track"><div id="splash-bar" class="bar-fill"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;">
+            <span id="splash-pct" style="color:var(--neon);">0%</span>
+            <button class="primary" onclick="dismissSplash()">Enter Scanner Now</button>
+        </div>
+    </div>
+</div>
+
+<header>
+    <div>
+        <div class="brand-title">EHALDART GLOBAL — <span>APEXFLOW A+</span> MULTI-MARKET SCANNER</div>
+        <div style="font-size:11px;color:var(--muted);">Even/Odd • Over 2–6 • Under 7–3 • Differs • Matches • 1HZ / R_ / JD</div>
+    </div>
+    <div class="controls-bar">
+        <a href="https://t.deriv.link/?t=3A2CFHPG722B" target="_blank" rel="noopener noreferrer"
+           style="padding:7px 10px;border-radius:8px;border:1px solid var(--aqua);color:var(--aqua);text-decoration:none;font-weight:700;">
+            Create Deriv Account
+        </a>
+        <input id="app-id-input" type="text" value="1089" style="width:86px;" title="Deriv App ID">
+        <button class="primary" onclick="reconnectDeriv()">Connect</button>
+        <button onclick="toggleVoiceAlerts()" id="voice-btn">Voice: ON</button>
+        <button class="warn" onclick="runSplash35s()">35s Sync</button>
+        <span id="ws-status" class="pill-warn">CONNECTING</span>
+    </div>
+</header>
+
+<div id="update-alert-banner"></div>
+
+<main class="layout">
+    <aside class="panel">
+        <div class="panel-title">
+            <span>Synthetic Markets</span>
+            <span id="market-count-badge" style="color:var(--neon);">0</span>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <select id="group-filter" onchange="renderAssetList()" style="width:100%;">
+                <option value="all">All Categories (1HZ / R_ / JD)</option>
+                <option value="1hz">Volatility (1s) — 1HZ</option>
+                <option value="std">Standard Volatility — R_</option>
+                <option value="jump">Jump Indices — JD</option>
+            </select>
+        </div>
+        <div id="asset-list" class="asset-list"></div>
+    </aside>
+
+    <section style="display:flex;flex-direction:column;gap:16px;">
+        <div id="exec-box" class="exec-box">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+                <div>
+                    <div style="font-size:11px;color:var(--neon);font-weight:800;">A+ BOT EXECUTION COMMAND BOX (7-RUN TARGET)</div>
+                    <div id="exec-headline" style="font-size:18px;font-weight:800;margin-top:2px;">Awaiting Strict A+ Confluence...</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <span id="exec-cooldown" style="font-size:11px;color:var(--gold);">Cooldown: Ready</span>
+                    <button onclick="copyBotCommand()">Copy Command</button>
+                </div>
+            </div>
+            <div class="grid-4">
+                <div class="metric"><div class="k">Active Market</div><div id="cmd-symbol" class="v">--</div></div>
+                <div class="metric"><div class="k">Contract Type</div><div id="cmd-contract" class="v">--</div></div>
+                <div class="metric"><div class="k">Duration / Target Runs</div><div id="cmd-duration" class="v">--</div></div>
+                <div class="metric"><div class="k">Entry Digit / TF</div><div id="cmd-digit-tf" class="v">M1 / M5</div></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">
+                <span id="detail-title">Select a Market</span>
+                <span id="watchdog-pill" class="badge badge-drift">WATCHDOG: INIT</span>
+            </div>
+            <div class="grid-4">
+                <div class="metric"><div class="k">Spot &amp; Pip Size</div><div id="m-spot" class="v">--</div></div>
+                <div class="metric"><div class="k">100T Even / Odd</div><div id="m-eo" class="v">--</div></div>
+                <div class="metric"><div class="k">Differs / Matches</div><div id="m-dm" class="v">--</div></div>
+                <div class="metric"><div class="k">M1 / M5 Body Ratio</div><div id="m-candle" class="v">--</div></div>
+            </div>
+            <div style="margin-top:12px;font-size:11px;color:var(--muted);" id="m-extra">Buffer: 0/500 | 20T Surge: -- | 50T Surge: -- | Streaks: --</div>
+
+            <div style="margin-top:12px;font-size:10px;color:var(--neon);font-weight:800;text-transform:uppercase;">Over Zones (Over 2, Over 3, Over 4, Over 5, Over 6)</div>
+            <div id="over-zones-grid" class="grid-5"></div>
+
+            <div style="margin-top:10px;font-size:10px;color:var(--aqua);font-weight:800;text-transform:uppercase;">Under Zones (Under 7, Under 6, Under 5, Under 4, Under 3)</div>
+            <div id="under-zones-grid" class="grid-5"></div>
+
+            <div style="margin-top:12px;font-size:10px;color:var(--gold);font-weight:800;text-transform:uppercase;">500-Tick Baseline Digit Matrix (Hot ≥ 13% • Cold ≤ 7%)</div>
+            <div id="digit-matrix" class="digit-grid"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">
+                <span>Watchdog &amp; A+ Alert Log</span>
+                <button onclick="clearLogs()" style="padding:3px 8px;font-size:10px;">Clear</button>
+            </div>
+            <div id="log-box" class="log-box"></div>
+        </div>
+    </section>
+</main>
+
+<script src="watchdogEngine.js"></script>
+<script src="apexScanner.js"></script>
+</body>
+</html>
